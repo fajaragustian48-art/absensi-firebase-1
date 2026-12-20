@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
 <title>Edudigi Pro — Sistem Absensi Digital</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -14,9 +16,10 @@ tailwind.config = { theme: { extend: {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 body{font-family:'Plus Jakarta Sans',sans-serif;}
 ::-webkit-scrollbar{width:6px;height:6px;}
@@ -97,6 +100,51 @@ body{font-family:'Plus Jakarta Sans',sans-serif;}
 @media(min-width:1024px){.siswa-card-mode{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(min-width:1280px){.siswa-card-mode{grid-template-columns:repeat(4,minmax(0,1fr));}}
 .qr-reader-box{min-height:260px;}
+
+/* ====== POLISH v2 (tambahan, tidak mengubah gaya lama) ====== */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:'tnum' 1;}
+::selection{background:#bfdbfe;color:#0f172a;}
+:focus-visible{outline:2px solid #2563eb;outline-offset:2px;border-radius:.4rem;}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.25);border-color:#2563eb;}
+button{transition:background-color .15s,color .15s,box-shadow .15s,transform .1s;}
+button:active:not(:disabled){transform:scale(.98);}
+button:disabled{opacity:.55;cursor:not-allowed;}
+table thead th{position:sticky;top:0;z-index:1;}
+.modal-overlay,.drawer-overlay,.process-overlay{animation:fadeIn .2s ease-out;}
+#net-banner{position:fixed;top:0;left:0;right:0;z-index:10000;padding:.45rem 1rem;text-align:center;font-size:.72rem;font-weight:700;color:#fff;background:#dc2626;transform:translateY(-100%);transition:transform .25s;}
+#net-banner.show{transform:translateY(0);}
+#net-banner.back{background:#059669;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+@media print{#net-banner,.toast-container{display:none!important;}}
+
+/* ====== v3 ====== */
+.seg{display:inline-flex;border:1px solid #cbd5e1;border-radius:.65rem;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);vertical-align:middle}
+.seg-b{padding:.5rem .7rem;font-size:.75rem;line-height:1;color:#475569;background:#fff;border:0!important;border-radius:0!important;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center;gap:0}
+.seg-b+.seg-b{border-left:1px solid #e2e8f0!important}
+.seg-b:hover{background:#f1f5f9}
+.seg-b.on{background:#2563eb;color:#fff}.seg-b.on:hover{background:#1d4ed8}
+.seg-b.red{color:#dc2626}.seg-b.blue{color:#2563eb}.seg-b.amber{color:#d97706}
+.seg-sm .seg-b{padding:.35rem .55rem;font-size:.7rem}
+#btn-siswa-photo-toggle-text{display:none}
+.sel-chk{width:1.1rem;height:1.1rem;accent-color:#2563eb;cursor:pointer}
+.card-sel{outline:2px solid #2563eb;background:#eff6ff}
+#sel-bar{position:sticky;top:.5rem;z-index:20}
+#bottom-nav{display:none}
+#qr-reader.qr-front video{transform:scaleX(-1)}
+@media (max-width:767px){
+  #mobile-hamburger{display:none!important}
+  body.is-auth #bottom-nav{display:flex}
+  #main-content{padding-bottom:5.5rem!important}
+}
+#bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #e2e8f0;padding:.35rem .5rem calc(.35rem + env(safe-area-inset-bottom,0px));justify-content:space-around;gap:.25rem}
+#bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:700;color:#64748b;padding:.4rem 0;border-radius:.75rem}
+#bottom-nav button i{font-size:1.1rem}
+#bottom-nav button.on{color:#2563eb;background:#eff6ff}
+#more-sheet{position:fixed;inset:0;z-index:9100;background:rgba(15,23,42,.45);display:flex;align-items:flex-end}
+#more-sheet>div{width:100%;background:#fff;border-radius:1.5rem 1.5rem 0 0;padding:1rem 1rem calc(5.5rem + env(safe-area-inset-bottom,0px));animation:fadeIn .2s}
+#more-sheet button{display:flex;align-items:center;gap:.75rem;width:100%;padding:.85rem 1rem;border-radius:.9rem;font-size:.8rem;font-weight:700;color:#1e293b}
+#more-sheet button:hover{background:#f1f5f9}
 </style>
 </head>
 <body class="h-full text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col md:flex-row min-h-screen">
@@ -220,6 +268,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;}
       <div><h4 class="font-extrabold text-slate-900 text-sm">Scan QR Absensi</h4><p class="text-[10px] text-slate-500">Arahkan kamera ke QR kartu siswa</p></div>
     </div>
     <div id="qr-reader" class="qr-reader-box w-full rounded-xl overflow-hidden bg-slate-900"></div>
+    <button type="button" id="btn-qr-cam" onclick="switchQrCamera()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-camera-rotate"></i> <span id="qr-cam-label">Kamera: Belakang (ketuk untuk ganti)</span></button>
     <div>
       <label class="block text-[10px] font-bold text-slate-600 mb-1">Ketik NIS manual, atau pilih gambar QR dari galeri:</label>
       <div class="flex gap-1.5">
@@ -272,7 +321,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;}
     </form>
     <div class="flex items-center gap-3 text-xs text-slate-400 font-semibold my-2"><div class="flex-1 h-px bg-white/20"></div><span>atau</span><div class="flex-1 h-px bg-white/20"></div></div>
     <button onclick="openPublicStudentPortal()" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold rounded-2xl text-xs shadow-lg flex items-center justify-center gap-2"><i class="fa-solid fa-magnifying-glass-chart"></i> Portal Cek Absensi (Publik)</button>
-    <div class="pt-3 border-t border-white/10 text-[10px] text-slate-400">Firebase: <span class="text-amber-300 font-mono">absensi-firebase-1</span></div>
+    <div class="pt-3 border-t border-white/10 text-[10px] text-slate-400">Edudigi Pro &bull; Claude_3.0</div>
   </div>
 </div>
 
@@ -699,6 +748,15 @@ body{font-family:'Plus Jakarta Sans',sans-serif;}
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="setting-card">
+              <div class="setting-card-title"><i class="fa-solid fa-gauge-high text-emerald-600"></i> Kuota, Portal &amp; Audit Log</div>
+              <p class="text-[11px] text-slate-500 mb-2">Perkiraan dokumen dibaca hari ini di perangkat ini: <b id="quota-reads">0</b> (kuota gratis Firebase: 50.000/hari untuk seluruh perangkat).</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="syncRingkasanAll()" class="px-3 py-2 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700"><i class="fa-solid fa-rotate mr-1"></i> Sinkronkan Data Portal</button>
+                <button type="button" onclick="openAuditLog()" class="px-3 py-2 rounded-lg text-xs font-bold text-white bg-slate-700 hover:bg-slate-800"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Lihat Audit Log</button>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-2">Portal orang tua kini membaca 1 dokumen siswa. Jalankan <b>Sinkronkan</b> sekali setelah memasang versi ini. Foto yang gagal dimuat menampilkan <b>Ikon Siswa</b> dari pengaturan tampilan.</p>
+            </div>
+            <div class="setting-card">
               <div class="setting-card-title"><i class="fa-solid fa-shield-halved text-blue-600"></i> Firestore Security Rules</div>
               <p class="text-[11px] text-slate-500 mb-2">Copy & paste ke Firebase Console → Firestore Database → Rules.</p>
               <div class="relative">
@@ -747,7 +805,7 @@ service cloud.firestore {
             <div class="setting-card-title"><i class="fa-solid fa-info-circle text-slate-700"></i> Informasi Sistem</div>
             <div class="space-y-2 text-xs">
               <div class="flex justify-between items-center py-2 border-b border-slate-100"><span class="text-slate-500">Firebase Project</span><span class="font-mono font-bold text-slate-800 text-[11px]">absensi-firebase-1</span></div>
-              <div class="flex justify-between items-center py-2 border-b border-slate-100"><span class="text-slate-500">Versi</span><span class="font-mono font-bold text-slate-800 text-[11px]">v2.5 — Pro</span></div>
+              <div class="flex justify-between items-center py-2 border-b border-slate-100"><span class="text-slate-500">Versi</span><span class="font-mono font-bold text-slate-800 text-[11px]">Claude_3.0</span></div>
               <div class="flex justify-between items-center py-2 border-b border-slate-100"><span class="text-slate-500">Koneksi</span><span id="sys-conn-status" class="font-bold text-emerald-600 text-[11px]"><i class="fa-solid fa-circle text-[8px]"></i> Terhubung</span></div>
               <div class="pt-2 mt-1 border-t-2 border-slate-200">
                 <div class="text-[10px] font-extrabold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1"><i class="fa-solid fa-database text-blue-600"></i> Ringkasan Data</div>
@@ -789,14 +847,7 @@ service cloud.firestore {
   </div>
 </div>
 
-<div id="modal-calendar-picker" class="modal-overlay fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4">
-  <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl relative space-y-4">
-    <button onclick="closeCalendarPicker()" class="absolute top-4 right-4 text-slate-400 p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
-    <div class="flex items-center justify-between"><button onclick="navModalCalendarMonth(-1)" class="p-2"><i class="fa-solid fa-chevron-left"></i></button><h4 id="modal-cal-month-title" class="font-extrabold text-slate-900 text-sm">—</h4><button onclick="navModalCalendarMonth(1)" class="p-2"><i class="fa-solid fa-chevron-right"></i></button></div>
-    <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400"><span>Mg</span><span>Sn</span><span>Sl</span><span>Rb</span><span>Km</span><span>Jm</span><span>St</span></div>
-    <div id="modal-cal-grid" class="grid grid-cols-7 gap-1"></div>
-  </div>
-</div>
+<!-- modal-calendar-picker (tidak terpakai) dihapus -->
 
 <div id="modal-rekap-month" class="modal-overlay fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4">
   <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl relative space-y-4">
@@ -942,6 +993,16 @@ const firebaseConfig = {
 };
 
 let fb = { app:null, db:null, auth:null, ready:false, isAdmin:false, currentUser:null };
+
+// ====== v2: helper keamanan & performa ======
+const cleanStr = v => typeof v === 'string' ? v.replace(/[<>]/g, '') : v;
+const sanitizeDoc = o => { const r = {}; for (const k in o) r[k] = cleanStr(o[k]); return r; };
+let siswaCardShowClass = true, siswaSelectMode = false, siswaShowArchived = false, archivedStudents = [];
+const siswaSelected = new Set();
+let qrFacing = (() => { try { return localStorage.getItem('qrFacing') || 'environment'; } catch(e){ return 'environment'; } })();
+function countReads(snap){ try { const k = 'reads_' + new Date().toISOString().slice(0,10); const n = (+localStorage.getItem(k) || 0) + snap.docChanges().length; localStorage.setItem(k, n); const e = document.getElementById('quota-reads'); if (e) e.textContent = n.toLocaleString('id-ID'); } catch(e){} }
+let _refreshTimer = null;
+function scheduleRefresh(){ clearTimeout(_refreshTimer); _refreshTimer = setTimeout(() => { try { refreshAllViews(); } catch(e){ console.warn(e); } }, 80); }
 let unsubStudents = null, unsubAttendance = null, unsubSettings = null;
 let systemConfig = {};
 let piketTeachers = [];
@@ -1142,10 +1203,10 @@ function renderIconHTML(value, defaultIcon, sizeClass=''){
   return `<i class="fa-solid ${value} ${sizeClass}"></i>`;
 }
 function togglePasswordVisibility(id, iconId){ const i = document.getElementById(id), ic = document.getElementById(iconId); if (!i || !ic) return; if (i.type === 'password'){ i.type = 'text'; ic.classList.replace('fa-eye','fa-eye-slash'); } else { i.type = 'password'; ic.classList.replace('fa-eye-slash','fa-eye'); } }
-window.handleAvatarError = function(img, icon, classes){ const div = document.createElement('div'); div.className = classes + ' flex items-center justify-center shadow'; const bg = systemConfig.iconBgStudent || '#2563eb'; const isNone = bg === 'none' || bg === 'transparent'; div.style.background = isNone ? 'transparent' : bg; const manualColor = systemConfig.iconColorStudent; div.style.color = manualColor || (isNone ? '#1e293b' : getContrastColor(bg)); div.innerHTML = `<i class="fa-solid ${icon||'fa-graduation-cap'}"></i>`; img.replaceWith(div); };
+window.handleAvatarError = function(img, icon, classes){ const div = document.createElement('div'); div.className = classes + ' flex items-center justify-center shadow'; const bg = systemConfig.iconBgStudent || '#2563eb'; const isNone = bg === 'none' || bg === 'transparent'; div.style.background = isNone ? 'transparent' : bg; const manualColor = systemConfig.iconColorStudent; div.style.color = manualColor || (isNone ? '#1e293b' : getContrastColor(bg)); div.innerHTML = renderIconHTML(systemConfig.studentIcon || icon, 'fa-graduation-cap'); img.replaceWith(div); };
 
 function avatarHTML(s, classes){
-  if (s && s.photoUrl) return `<img src="${s.photoUrl}" class="${classes} object-cover" onerror="handleAvatarError(this,'fa-graduation-cap','${classes}')">`;
+  if (s && s.photoUrl) return `<img src="${photoSrc(s.photoUrl, /text-3xl|w-24|w-full/.test(classes) ? 320 : 128)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="${classes} object-cover" onerror="handleAvatarError(this,'fa-graduation-cap','${classes}')">`;
   const bg = systemConfig.iconBgStudent || '#2563eb';
   const isNone = bg === 'none' || bg === 'transparent';
   const manualColor = systemConfig.iconColorStudent;
@@ -1270,18 +1331,18 @@ async function runProcess(opts){
   }
 }
 
-async function batchWrite(collectionName, docs, progressCb){
+async function _batchWriteRaw(collectionName, docs, progressCb){
   const { doc, writeBatch } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
   const CHUNK = 400; const chunks = [];
   for (let i = 0; i < docs.length; i += CHUNK) chunks.push(docs.slice(i, i + CHUNK));
   for (let i = 0; i < chunks.length; i++){
     const batch = writeBatch(fb.db);
-    chunks[i].forEach(item => batch.set(doc(fb.db, collectionName, item.id), item.data));
+    chunks[i].forEach(item => batch.set(doc(fb.db, collectionName, item.id), item.data, { merge: true }));
     await batch.commit();
     if (progressCb) progressCb(i + 1, chunks.length, `Batch ${i + 1}/${chunks.length}`);
   }
 }
-async function batchDelete(collectionName, ids, progressCb){
+async function _batchDeleteRaw(collectionName, ids, progressCb){
   const { doc, writeBatch } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
   const CHUNK = 400; const chunks = [];
   for (let i = 0; i < ids.length; i += CHUNK) chunks.push(ids.slice(i, i + CHUNK));
@@ -1327,10 +1388,9 @@ async function initFirebase(){
     updateAuthStatus('Firebase siap.', 'ready');
     const sysStatus = document.getElementById('sys-conn-status'); if (sysStatus) sysStatus.innerHTML = '<i class="fa-solid fa-circle text-[8px]"></i> Terhubung';
     try { await loadAdminSettings(); } catch(e){ console.warn('Initial settings load:', e); }
-    startPublicListeners();
     onAuthStateChanged(fb.auth, async (user) => {
       if (user){
-        fb.currentUser = user;
+        fb.currentUser = user; document.body.classList.add('is-auth'); if (!unsubStudents) startPublicListeners();
         try {
           const token = await user.getIdTokenResult(true);
           fb.isAdmin = token.claims.admin === true;
@@ -1342,7 +1402,7 @@ async function initFirebase(){
           await switchTab('dashboard');
         } catch(e){ showToast("Verifikasi gagal: " + e.message, "error"); }
       } else {
-        fb.currentUser = null; fb.isAdmin = false;
+        fb.currentUser = null; fb.isAdmin = false; document.body.classList.remove('is-auth'); if (unsubStudents){ unsubStudents(); unsubStudents = null; } if (unsubAttendance){ unsubAttendance(); unsubAttendance = null; } studentsState = []; attendanceState = []; archivedStudents = [];
         document.getElementById('landing-view').classList.remove('hidden');
         document.getElementById('public-portal-view').classList.add('hidden');
         updateAuthStatus('Silakan login.', 'ready');
@@ -1363,16 +1423,16 @@ function updateAuthStatus(text, type){
 
 async function startPublicListeners(){
   const { collection, onSnapshot, doc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
-  unsubSettings = onSnapshot(doc(fb.db, "settings", "main"), snap => {
+  if (unsubSettings){ try { unsubSettings(); } catch(e){} } unsubSettings = onSnapshot(doc(fb.db, "settings", "main"), snap => {
     if (snap.exists()){ systemConfig = { ...defaultConfig, ...snap.data() }; saveCachedSettings(); try { applySettingsUI(); loadSettingsToUI(); } catch(e){ console.warn(e); } }
   }, err => { console.warn('Settings listener (public):', err.code, '(portal publik akan pakai default config)'); });
-  unsubStudents = onSnapshot(collection(fb.db, "students"), snap => {
-    studentsState = []; snap.forEach(d => studentsState.push({ nis: d.id, ...d.data() }));
-    try { refreshAllViews(); } catch(e){ console.warn(e); }
+  if (fb.currentUser) unsubStudents = onSnapshot(collection(fb.db, "students"), snap => {
+    countReads(snap); studentsState = []; archivedStudents = []; snap.forEach(d => { const o = { nis: d.id, ...sanitizeDoc(d.data()) }; (o.status === 'arsip' ? archivedStudents : studentsState).push(o); });
+    scheduleRefresh();
   }, err => { showToast("Siswa sync gagal: " + err.code, "error"); });
-  unsubAttendance = onSnapshot(collection(fb.db, "attendance"), snap => {
-    attendanceState = []; snap.forEach(d => attendanceState.push({ id: d.id, ...d.data() }));
-    try { refreshAllViews(); } catch(e){ console.warn(e); }
+  if (fb.currentUser) unsubAttendance = onSnapshot(collection(fb.db, "attendance"), snap => {
+    countReads(snap); attendanceState = []; snap.forEach(d => attendanceState.push({ id: d.id, ...sanitizeDoc(d.data()) }));
+    scheduleRefresh();
     try { if (typeof renderStatistikPage === 'function') renderStatistikPage(); } catch(e){ console.warn(e); }
   }, err => { showToast("Absensi sync gagal: " + err.code, "error"); });
 }
@@ -1397,7 +1457,7 @@ async function loadAdminSettings(){
 }
 
 const DataService = {
-  async saveStudent(student){ if (!fb.ready || !fb.currentUser) throw new Error("Tidak terautentikasi"); const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"); await setDoc(doc(fb.db, "students", student.nis), { fullName: student.fullName, className: student.className, photoUrl: student.photoUrl || "" }); },
+  async saveStudent(student){ if (!fb.ready || !fb.currentUser) throw new Error("Tidak terautentikasi"); const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"); await setDoc(doc(fb.db, "students", student.nis), { fullName: student.fullName, className: student.className, photoUrl: student.photoUrl || "" }, { merge: true }); },
   async deleteStudent(nis){ if (!fb.ready || !fb.currentUser) throw new Error("Tidak terautentikasi"); const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"); await deleteDoc(doc(fb.db, "students", nis)); },
   async saveAttendanceBatch(records){ if (!fb.ready || !fb.currentUser) throw new Error("Tidak terautentikasi"); await batchWrite('attendance', records.map(r => ({ id: r.id, data: { nis: r.nis, fullName: r.fullName, className: r.className, attendance: r.attendance, date: r.date } })), null); },
   async deleteAttendance(docId){ if (!fb.ready || !fb.currentUser) throw new Error("Tidak terautentikasi"); const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"); await deleteDoc(doc(fb.db, "attendance", docId)); },
@@ -1447,7 +1507,7 @@ async function switchTab(tabId){
   const titles = { dashboard:'Dashboard', siswa:'Data Siswa', absensi:'Input Absensi', statistik:'Statistik & Penghargaan', 'rekap-laporan':'Laporan', settings:'Pengaturan' };
   const subs = { dashboard:'Pantau statistik dan aktivitas absensi.', siswa:'Kelola master data siswa.', absensi:'Isi presensi harian siswa.', statistik:'Kelas terbaik per tingkat.', 'rekap-laporan':'Rekap matriks dan cetak laporan.', settings:'Atur branding, kop, piket, poin, teks laporan.' };
   tabs.forEach(t => { document.getElementById(`tab-${t}`)?.classList.toggle('hidden', t !== tabId); document.getElementById(`nav-${t}`)?.classList.toggle('nav-active', t === tabId); });
-  document.getElementById('current-tab-title').innerText = titles[tabId];
+  window.syncBottomNav && window.syncBottomNav(tabId); document.getElementById('current-tab-title').innerText = titles[tabId];
   document.getElementById('current-tab-subtitle').innerText = subs[tabId];
   if (tabId === 'absensi'){ initTempPresensiForDate(); renderAbsensiClassButtons(); }
   if (tabId === 'rekap-laporan'){ renderRekapPresensiView(); }
@@ -1792,7 +1852,7 @@ function toggleSiswaCardPhoto() {
   const icon = document.getElementById('btn-siswa-photo-toggle-icon');
   const text = document.getElementById('btn-siswa-photo-toggle-text');
   if (btn) {
-    btn.className = `px-2.5 py-2 rounded-lg text-xs font-bold shadow-sm flex items-center gap-1.5 transition ${siswaCardShowPhoto ? 'bg-indigo-600 hover:bg-indigo-700 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-700'}`;
+    btn.className = 'seg-b' + (siswaCardShowPhoto ? ' on' : '');
     btn.title = siswaCardShowPhoto ? 'Sembunyikan foto di mode kartu' : 'Tampilkan foto di mode kartu';
   }
   if (icon) icon.className = `fa-solid fa-${siswaCardShowPhoto ? 'eye' : 'eye-slash'}`;
@@ -1817,7 +1877,7 @@ function debounceRenderSiswa(){ clearTimeout(siswaSearchDebounceTimer); siswaSea
 function getFilteredSiswa() {
   const search = (document.getElementById('search-siswa-input')?.value||'').toLowerCase();
   const cls = document.getElementById('siswa-filter-kelas')?.value || 'All';
-  return sortStudentsBy(studentsState.filter(s => {
+  return sortStudentsBy((siswaShowArchived ? archivedStudents : studentsState).filter(s => {
     const inS = s.nis.toLowerCase().includes(search) || (s.fullName||'').toLowerCase().includes(search) || (s.className||'').toLowerCase().includes(search);
     const inC = cls === 'All' || s.className === cls;
     return inS && inC;
@@ -1838,19 +1898,18 @@ function renderSiswaSection(){
   if (siswaViewMode === 'card') {
     const photoBlock = (s) => siswaCardShowPhoto ? `<div class="w-24 h-24 rounded-2xl overflow-hidden mb-3 ring-2 ring-slate-100">${avatarHTML(s, 'w-full h-full text-3xl')}</div>` : '';
     c.innerHTML = `<div class="siswa-card-mode">${page.map(s => `
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition p-4 flex flex-col items-center text-center">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition p-4 flex flex-col items-center text-center relative ${siswaSelected.has(s.nis)?'card-sel':''}" ${siswaSelectMode?`onclick="toggleSel('${s.nis}')"`:''}>${siswaSelectMode?`<input type="checkbox" class="sel-chk absolute top-3 left-3 pointer-events-none" ${siswaSelected.has(s.nis)?'checked':''}>`:''}
         ${photoBlock(s)}
         <div class="font-extrabold text-slate-900 text-sm mb-2 truncate w-full" title="${s.fullName||''}">${s.fullName||'-'}</div>
         <div class="bg-white rounded-lg p-1 border border-slate-200 mb-2" data-qr-nis="${s.nis}">
           <div class="w-28 h-28 flex items-center justify-center text-slate-300"><i class="fa-solid fa-qrcode text-3xl"></i></div>
         </div>
         <div class="flex items-center justify-center gap-3 text-[11px] font-bold text-slate-600 w-full mb-3">
-          <span class="flex items-center gap-1"><i class="fa-solid fa-door-open text-slate-400"></i>${s.className||'-'}</span>
+          ${siswaCardShowClass?`<span class="flex items-center gap-1"><i class="fa-solid fa-door-open text-slate-400"></i>${s.className||'-'}</span>`:''}
           <span class="flex items-center gap-1"><i class="fa-solid fa-id-badge text-slate-400"></i>${s.nis}</span>
         </div>
         <div class="flex items-center gap-1">
-          <button onclick="openModalEditSiswa('${s.nis}')" class="px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold text-[10px] transition"><i class="fa-solid fa-pen"></i></button>
-          <button onclick="deleteSiswa('${s.nis}')" class="px-2 py-1 rounded-md bg-red-50 hover:bg-red-100 text-red-600 font-semibold text-[10px] transition"><i class="fa-solid fa-trash"></i></button>
+          <div class="seg seg-sm" onclick="event.stopPropagation()"><button onclick="downloadKartuPNG('${s.nis}')" class="seg-b" title="Unduh kartu PNG"><i class="fa-solid fa-download"></i></button><button onclick="openModalEditSiswa('${s.nis}')" class="seg-b blue" title="Edit"><i class="fa-solid fa-pen"></i></button><button onclick="arsipkanSiswa('${s.nis}')" class="seg-b amber" title="${s.status==='arsip'?'Pulihkan':'Arsipkan'}"><i class="fa-solid ${s.status==='arsip'?'fa-box-open':'fa-box-archive'}"></i></button><button onclick="deleteSiswa('${s.nis}')" class="seg-b red" title="Hapus"><i class="fa-solid fa-trash"></i></button></div>
         </div>
       </div>
     `).join('')}</div>`;
@@ -1861,7 +1920,7 @@ function renderSiswaSection(){
       else { el.innerHTML = `<div class="w-28 h-28 flex items-center justify-center text-slate-300 text-[9px] text-center px-1">QR tidak tersedia<br>(${nis})</div>`; }
     });
   } else {
-    c.innerHTML = `<div class="overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-left text-xs"><thead class="bg-slate-50 text-slate-700 font-bold uppercase text-[10px]"><tr><th class="p-3">Identitas</th><th class="p-3">NIS</th><th class="p-3">Kelas</th><th class="p-3 text-right">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100">${page.map(s=>`<tr class="hover:bg-slate-50/80"><td class="p-3"><div class="flex items-center gap-3">${avatarHTML(s,'w-9 h-9 rounded-full text-sm')}<span class="font-bold text-slate-900">${s.fullName||'-'}</span></div></td><td class="p-3 font-mono font-bold text-slate-700">${s.nis}</td><td class="p-3"><span class="px-2 py-0.5 rounded-md bg-slate-100 font-bold text-slate-700">${s.className||'-'}</span></td><td class="p-3 text-right whitespace-nowrap"><button onclick="openModalEditSiswa('${s.nis}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 font-semibold text-[11px] mr-1 transition"><i class="fa-solid fa-pen"></i> Edit</button><button onclick="deleteSiswa('${s.nis}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-semibold text-[11px] transition"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}</tbody></table></div>`;
+    c.innerHTML = `<div class="overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-left text-xs"><thead class="bg-slate-50 text-slate-700 font-bold uppercase text-[10px]"><tr>${siswaSelectMode?'<th class="p-3 w-8"></th>':''}<th class="p-3">Identitas</th><th class="p-3">NIS</th><th class="p-3">Kelas</th><th class="p-3 text-right">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100">${page.map(s=>`<tr class="hover:bg-slate-50/80">${siswaSelectMode?`<td class="p-3 w-8"><input type="checkbox" class="sel-chk" onchange="toggleSel('${s.nis}')" ${siswaSelected.has(s.nis)?'checked':''}></td>`:''}<td class="p-3"><div class="flex items-center gap-3">${avatarHTML(s,'w-9 h-9 rounded-full text-sm')}<span class="font-bold text-slate-900">${s.fullName||'-'}</span></div></td><td class="p-3 font-mono font-bold text-slate-700">${s.nis}</td><td class="p-3"><span class="px-2 py-0.5 rounded-md bg-slate-100 font-bold text-slate-700">${s.className||'-'}</span></td><td class="p-3 text-right whitespace-nowrap"><div class="seg seg-sm"><button onclick="openModalEditSiswa('${s.nis}')" class="seg-b blue" title="Edit"><i class="fa-solid fa-pen"></i></button><button onclick="arsipkanSiswa('${s.nis}')" class="seg-b amber" title="${s.status==='arsip'?'Pulihkan':'Arsipkan'}"><i class="fa-solid ${s.status==='arsip'?'fa-box-open':'fa-box-archive'}"></i></button><button onclick="deleteSiswa('${s.nis}')" class="seg-b red" title="Hapus"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('')}</tbody></table></div>`;
   }
 }
 
@@ -1874,7 +1933,7 @@ async function printSiswaCards() {
     for (const s of filtered) {
       const qrUrl = generateQRDataUrl(s.nis, 5, 1);
       const photoHtml = siswaCardShowPhoto
-        ? (s.photoUrl ? `<img src="${s.photoUrl}" class="photo" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\\'photo placeholder\\'><i class=\\'fa-solid fa-graduation-cap\\'></i></div>')">` : `<div class="photo placeholder"><i class="fa-solid fa-graduation-cap"></i></div>`)
+        ? (s.photoUrl ? `<img src="${photoSrc(s.photoUrl,320)}" class="photo" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\\'photo placeholder\\'><i class=\\'fa-solid fa-graduation-cap\\'></i></div>')">` : `<div class="photo placeholder"><i class="fa-solid fa-graduation-cap"></i></div>`)
         : '';
       const qrHtml = qrUrl ? `<img src="${qrUrl}" class="qr">` : `<div class="qr placeholder"><i class="fa-solid fa-qrcode"></i></div>`;
       cards.push(`
@@ -1883,7 +1942,7 @@ async function printSiswaCards() {
           <div class="name">${s.fullName || '-'}</div>
           ${qrHtml}
           <div class="meta">
-            <span><i class="fa-solid fa-door-open"></i> ${s.className||'-'}</span>
+            ${siswaCardShowClass?`<span><i class="fa-solid fa-door-open"></i> ${s.className||'-'}</span>`:''}
             <span><i class="fa-solid fa-id-badge"></i> ${s.nis}</span>
           </div>
         </div>`);
@@ -2042,7 +2101,7 @@ async function openAbsensiQrScanner() {
   try {
     if (!qrScannerInstance) qrScannerInstance = new Html5Qrcode("qr-reader");
     await qrScannerInstance.start(
-      { facingMode: "environment" },
+      { facingMode: qrFacing },
       { fps: 10, qrbox: { width: 240, height: 240 } },
       (text) => handleQrScan(text.trim()),
       () => {}
@@ -2226,7 +2285,7 @@ function openStudentDetailDrawer(nis, useFilter){
   currentDrawerNis = nis;
   document.getElementById('drawer-student-name').innerText = s.fullName||'-'; document.getElementById('drawer-student-nis').innerText = s.nis; document.getElementById('drawer-student-class').innerText = s.className||'-';
   const av = document.getElementById('drawer-student-avatar');
-  if (s.photoUrl) av.innerHTML = `<img src="${s.photoUrl}" class="w-full h-full object-cover" onerror="handleAvatarError(this,'fa-graduation-cap','w-full h-full rounded-xl')">`; else { const bg = systemConfig.iconBgStudent || '#2563eb'; const isNone = bg === 'none' || bg === 'transparent'; const manualColor = systemConfig.iconColorStudent; av.style.background = isNone ? 'transparent' : bg; av.style.color = manualColor || (isNone ? '#1e293b' : getContrastColor(bg)); av.innerHTML = renderIconHTML(systemConfig.studentIcon,'fa-graduation-cap'); }
+  if (s.photoUrl) av.innerHTML = `<img src="${photoSrc(s.photoUrl,320)}" class="w-full h-full object-cover" onerror="handleAvatarError(this,'fa-graduation-cap','w-full h-full rounded-xl')">`; else { const bg = systemConfig.iconBgStudent || '#2563eb'; const isNone = bg === 'none' || bg === 'transparent'; const manualColor = systemConfig.iconColorStudent; av.style.background = isNone ? 'transparent' : bg; av.style.color = manualColor || (isNone ? '#1e293b' : getContrastColor(bg)); av.innerHTML = renderIconHTML(systemConfig.studentIcon,'fa-graduation-cap'); }
   const filterStart = useFilter ? selectedRekapStartDate : null; const filterEnd = useFilter ? selectedRekapEndDate : null;
   document.getElementById('drawer-period-text').innerText = `Periode: ${filterStart ? (filterEnd ? `${filterStart} - ${filterEnd}` : filterStart) : 'Semua Data'}`;
   const pts = calcStudentPoints(nis, filterStart, filterEnd);
@@ -2523,7 +2582,7 @@ function performCekAbsensiSiswa(){
   document.getElementById('res-siswa-kelas').innerText = (student ? student.className : history[0].className) || '-';
   document.getElementById('res-siswa-nis').innerText = nis;
   const ph = document.getElementById('res-siswa-photo');
-  if (student && student.photoUrl) ph.innerHTML = `<img src="${student.photoUrl}" class="w-full h-full object-cover" onerror="handleAvatarError(this,'fa-graduation-cap','w-full h-full text-2xl')">`;
+  if (student && student.photoUrl) ph.innerHTML = `<img src="${photoSrc(student.photoUrl,320)}" class="w-full h-full object-cover" onerror="handleAvatarError(this,'fa-graduation-cap','w-full h-full text-2xl')">`;
   else { const bg = systemConfig.iconBgStudent || '#2563eb'; const isNone = bg === 'none' || bg === 'transparent'; const manualColor = systemConfig.iconColorStudent; ph.style.background = isNone ? 'transparent' : bg; ph.style.color = manualColor || (isNone ? '#1e293b' : getContrastColor(bg)); ph.innerHTML = renderIconHTML(systemConfig.studentIcon,'fa-graduation-cap'); }
 
   const pts = calcStudentPoints(nis, filterStart, filterEnd);
@@ -2662,7 +2721,7 @@ async function printCurrentStudentCard(withPhoto){
   try {
     const qrUrl = generateQRDataUrl(s.nis, 5, 1);
     const photoHtml = withPhoto
-      ? (s.photoUrl ? `<img src="${s.photoUrl}" class="photo" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\\'photo placeholder\\'><i class=\\'fa-solid fa-graduation-cap\\'></i></div>')">` : `<div class="photo placeholder"><i class="fa-solid fa-graduation-cap"></i></div>`)
+      ? (s.photoUrl ? `<img src="${photoSrc(s.photoUrl,320)}" class="photo" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\\'photo placeholder\\'><i class=\\'fa-solid fa-graduation-cap\\'></i></div>')">` : `<div class="photo placeholder"><i class="fa-solid fa-graduation-cap"></i></div>`)
       : '';
     const qrHtml = qrUrl ? `<img src="${qrUrl}" class="qr">` : `<div class="qr placeholder"><i class="fa-solid fa-qrcode"></i></div>`;
     const card = `
@@ -2671,7 +2730,7 @@ async function printCurrentStudentCard(withPhoto){
         <div class="name">${s.fullName || '-'}</div>
         ${qrHtml}
         <div class="meta">
-          <span><i class="fa-solid fa-door-open"></i> ${s.className||'-'}</span>
+          ${siswaCardShowClass?`<span><i class="fa-solid fa-door-open"></i> ${s.className||'-'}</span>`:''}
           <span><i class="fa-solid fa-id-badge"></i> ${s.nis}</span>
         </div>
       </div>`;
@@ -3065,6 +3124,31 @@ window.addEventListener('beforeunload', (e) => {
   }
 });
 
+
+// ====== v2: PENINGKATAN RUNTIME ======
+window.addEventListener('unhandledrejection', e => { console.error(e.reason); const m = (e.reason && e.reason.message) || 'Terjadi kesalahan.'; if (!/ResizeObserver/.test(m)) showToast('Error: ' + m, 'error'); });
+(function(){
+  const bn = document.createElement('div'); bn.id = 'net-banner'; document.body.appendChild(bn);
+  let t; const show = (txt, ok) => { bn.textContent = txt; bn.classList.toggle('back', !!ok); bn.classList.add('show'); clearTimeout(t); if (ok) t = setTimeout(() => bn.classList.remove('show'), 2500); };
+  window.addEventListener('offline', () => show('Anda offline. Perubahan tidak dapat disimpan sampai koneksi kembali.', false));
+  window.addEventListener('online', () => show('Koneksi kembali tersambung.', true));
+  if (!navigator.onLine) show('Anda offline. Perubahan tidak dapat disimpan sampai koneksi kembali.', false);
+})();
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const open = [...document.querySelectorAll('.modal-overlay,.drawer-overlay,.process-overlay,#student-detail-drawer')].filter(el => !el.classList.contains('hidden') && el.offsetParent !== null);
+  const top = open.pop(); if (!top) return;
+  const btn = [...top.querySelectorAll('button[onclick]')].find(b => /close|cancel|batal/i.test(b.getAttribute('onclick')));
+  if (btn) btn.click();
+});
+(function(){
+  const LIMIT = 60 * 60 * 1000; let last = Date.now();
+  ['click','keydown','touchstart','mousemove'].forEach(ev => document.addEventListener(ev, () => { last = Date.now(); }, { passive:true }));
+  setInterval(() => {
+    if (fb.currentUser && !hasUnsavedAbsensi && Date.now() - last > LIMIT && window._signOut){ window._signOut(); showToast('Sesi berakhir otomatis karena tidak aktif 60 menit.', 'error'); }
+  }, 60000);
+})();
+
 Object.entries({
   togglePasswordVisibility, openPublicStudentPortal, closePublicPortal, refreshData, toggleSidebar, toggleMobileSidebar, switchTab, switchSubTabRekap, switchSettingsSubTab,
   renderDashboardStats, changeDashCalendarMonth, renderStatistikPage, changeStatMonth, openStatistikInfo, closeStatistikInfo, openStatistikShare, closeStatistikShare, copyStatistikReport, printStatistikReport, runSimulasi, showSimHelp,
@@ -3086,6 +3170,217 @@ Object.entries({
   doBackup, doRestore, openResetDataDialog, closeResetDataDialog, changeResetYear, onResetTypeChange, executeResetData,
   updateSysDataSummary
 }).forEach(([k, v]) => { if (typeof v === 'function') window[k] = v; });
+
+// ====== v3 ======
+const FSURL = "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+const escH = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safeName = t => String(t || 'x').replace(/[\\/:*?"<>|]+/g, '_').trim().slice(0, 60);
+const driveId = u => { const m = String(u || '').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/); return m ? m[1] : null; };
+window.photoSrc = (u, sz = 200) => { const id = driveId(u); return id ? `https://lh3.googleusercontent.com/d/${id}=s${sz}` : u; };
+
+// --- Audit log (disimpan di settings/audit_YYYY-MM, sesuai rules yang ada) ---
+async function logAudit(action, detail){
+  try {
+    if (!fb.currentUser) return;
+    const { doc, setDoc, arrayUnion } = await import(FSURL); const d = new Date();
+    await setDoc(doc(fb.db, 'settings', `audit_${d.getFullYear()}-${pad(d.getMonth()+1)}`), { entries: arrayUnion({ t: d.toISOString(), u: fb.currentUser.email, a: action, d: String(detail ?? '').slice(0, 200) }) }, { merge: true });
+  } catch(e){ console.warn('audit', e); }
+}
+window.openAuditLog = async function(){
+  showLoading('Memuat audit log...');
+  try {
+    const { collection, getDocs } = await import(FSURL); const snap = await getDocs(collection(fb.db, 'settings')); let rows = [];
+    snap.forEach(d => { if (d.id.startsWith('audit_')) rows = rows.concat(d.data().entries || []); });
+    rows.sort((a, b) => b.t.localeCompare(a.t)); hideLoading();
+    const o = document.createElement('div'); o.className = 'modal-overlay fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4';
+    o.innerHTML = `<div class="bg-white rounded-3xl p-5 max-w-3xl w-full shadow-2xl max-h-[88vh] flex flex-col"><div class="flex justify-between items-center mb-3"><h4 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-clock-rotate-left text-slate-500 mr-1"></i> Audit Log (${rows.length} entri, 200 terbaru)</h4><button data-x class="p-2 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button></div><div class="overflow-auto rounded-xl border border-slate-200"><table class="w-full text-left text-[11px]"><thead class="bg-slate-50 font-bold uppercase text-[10px]"><tr><th class="p-2">Waktu</th><th class="p-2">Pengguna</th><th class="p-2">Aksi</th><th class="p-2">Detail</th></tr></thead><tbody class="divide-y divide-slate-100">${rows.slice(0, 200).map(r => `<tr><td class="p-2 whitespace-nowrap">${escH(new Date(r.t).toLocaleString('id-ID'))}</td><td class="p-2">${escH(r.u)}</td><td class="p-2 font-bold">${escH(r.a)}</td><td class="p-2">${escH(r.d)}</td></tr>`).join('') || '<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada catatan.</td></tr>'}</tbody></table></div></div>`;
+    o.querySelector('[data-x]').onclick = () => o.remove(); document.body.appendChild(o);
+  } catch(e){ hideLoading(); showToast('Gagal memuat log: ' + e.message, 'error'); }
+};
+
+// --- Ringkasan portal: 1 dokumen siswa = 1 pembacaan ---
+function buildRingkasan(nis, overlay, removed){
+  const m = new Map(); attendanceState.filter(a => a.nis === nis).forEach(a => m.set(a.id, a));
+  overlay.forEach(o => { if (o.data.nis === nis) m.set(o.id, o.data); }); removed.forEach(id => m.delete(id));
+  return [...m.values()].map(r => `${r.date}|${r.attendance}`);
+}
+async function pushRingkasan(nisSet, overlay = [], removed = []){
+  try {
+    if (!fb.currentUser || !nisSet.size) return;
+    const { doc, writeBatch } = await import(FSURL);
+    const exist = new Set([...studentsState, ...archivedStudents].map(x => x.nis)); const list = [...nisSet].filter(n => exist.has(n));
+    for (let i = 0; i < list.length; i += 400){ const b = writeBatch(fb.db); list.slice(i, i + 400).forEach(n => b.update(doc(fb.db, 'students', n), { ringkasan: buildRingkasan(n, overlay, removed) })); await b.commit(); }
+  } catch(e){ console.warn('ringkasan', e); }
+}
+window.syncRingkasanAll = async function(){
+  const ok = await showConfirm({ title: 'Sinkronkan Data Portal', message: `Menulis ringkasan absensi ke ${studentsState.length + archivedStudents.length} dokumen siswa (sekitar ${studentsState.length + archivedStudents.length} penulisan). Lanjutkan?`, icon: 'fa-rotate', iconColor: 'blue', confirmText: 'Ya', confirmColor: 'blue' });
+  if (!ok) return; showLoading('Menyinkronkan portal...');
+  await pushRingkasan(new Set([...studentsState, ...archivedStudents].map(x => x.nis))); hideLoading(); showToast('Data portal tersinkron.', 'success'); logAudit('Sinkron portal', '');
+};
+async function batchWrite(col, docs, cb){
+  await _batchWriteRaw(col, docs, cb);
+  if (col === 'attendance'){ logAudit('Simpan presensi', `${docs.length} data`); pushRingkasan(new Set(docs.map(d => d.data.nis)), docs); } else logAudit('Tulis ' + col, `${docs.length} data`);
+}
+async function batchDelete(col, ids, cb){
+  const ns = new Set(); if (col === 'attendance') ids.forEach(id => { const a = attendanceState.find(x => x.id === id); if (a) ns.add(a.nis); });
+  await _batchDeleteRaw(col, ids, cb); logAudit('Hapus ' + col, `${ids.length} data`); if (col === 'attendance') pushRingkasan(ns, [], ids);
+}
+['saveStudent', 'deleteStudent', 'deleteAttendance', 'saveSettings'].forEach(k => {
+  const f = DataService[k];
+  DataService[k] = async function(...a){
+    const x = k === 'deleteAttendance' ? attendanceState.find(z => z.id === a[0]) : null; const r = await f.apply(this, a);
+    logAudit(k, (a[0] && (a[0].nis || (typeof a[0] === 'string' ? a[0] : ''))) || ''); if (x) pushRingkasan(new Set([x.nis]), [], [a[0]]); return r;
+  };
+});
+const _cek = window.performCekAbsensiSiswa;
+window.performCekAbsensiSiswa = async function(){
+  const nis = (document.getElementById('input-search-nis').value || '').trim();
+  if (!fb.currentUser && nis && fb.ready){
+    try {
+      const { doc, getDoc } = await import(FSURL); const sn = await getDoc(doc(fb.db, 'students', nis));
+      if (sn.exists()){
+        const o = { nis, ...sanitizeDoc(sn.data()) }; studentsState = [o];
+        attendanceState = (o.ringkasan || []).map(x => { const [date, attendance] = x.split('|'); return { id: `r_${nis}_${date}`, nis, fullName: o.fullName, className: o.className, attendance, date }; });
+      } else { studentsState = []; attendanceState = []; }
+    } catch(e){ showToast('Gagal memuat data: ' + (e.code || e.message), 'error'); return; }
+  }
+  _cek();
+};
+
+// --- Bottom navigation (mobile) ---
+(function(){
+  const items = [['dashboard','fa-chart-pie','Dashboard'], ['absensi','fa-clipboard-check','Absensi'], ['siswa','fa-user-graduate','Siswa'], ['rekap-laporan','fa-table-list','Rekap']];
+  const nav = document.createElement('nav'); nav.id = 'bottom-nav';
+  nav.innerHTML = items.map(([t, i, l]) => `<button type="button" data-t="${t}" onclick="switchTab('${t}')"><i class="fa-solid ${i}"></i>${l}</button>`).join('') + `<button type="button" data-t="more" onclick="toggleMoreSheet()"><i class="fa-solid fa-grip"></i>Lainnya</button>`;
+  document.body.appendChild(nav);
+  window.syncBottomNav = t => { const k = items.some(x => x[0] === t) ? t : 'more'; nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === k)); window.closeMoreSheet(); };
+  window.closeMoreSheet = () => document.getElementById('more-sheet')?.remove();
+  window.toggleMoreSheet = () => {
+    if (document.getElementById('more-sheet')) return window.closeMoreSheet();
+    const sh = document.createElement('div'); sh.id = 'more-sheet'; sh.onclick = e => { if (e.target === sh) window.closeMoreSheet(); };
+    sh.innerHTML = `<div><button onclick="switchTab('statistik')"><i class="fa-solid fa-trophy w-5 text-amber-500"></i> Statistik &amp; Penghargaan</button><button onclick="switchTab('settings')"><i class="fa-solid fa-gear w-5 text-slate-500"></i> Pengaturan</button><button onclick="closeMoreSheet();handleLogout()"><i class="fa-solid fa-right-from-bracket w-5 text-red-500"></i> Keluar</button></div>`;
+    document.body.appendChild(sh);
+  };
+})();
+
+// --- Kamera depan/belakang ---
+function updCam(){ const l = document.getElementById('qr-cam-label'); if (l) l.textContent = `Kamera: ${qrFacing === 'user' ? 'Depan' : 'Belakang'} (ketuk untuk ganti)`; document.getElementById('qr-reader')?.classList.toggle('qr-front', qrFacing === 'user'); }
+window.switchQrCamera = async function(){
+  const next = qrFacing === 'environment' ? 'user' : 'environment'; if (!qrScannerInstance) return;
+  const cfg = { fps: 10, qrbox: { width: 240, height: 240 } }, ok = t => handleQrScan(t.trim());
+  try { try { if (qrScannerInstance.isScanning) await qrScannerInstance.stop(); } catch(e){} await qrScannerInstance.start({ facingMode: next }, cfg, ok, () => {}); qrFacing = next; try { localStorage.setItem('qrFacing', next); } catch(e){} }
+  catch(e){ showToast(`Kamera ${next === 'user' ? 'depan' : 'belakang'} tidak tersedia.`, 'error'); try { await qrScannerInstance.start({ facingMode: qrFacing }, cfg, ok, () => {}); } catch(_){} }
+  updCam();
+};
+updCam();
+
+// --- Kartu siswa: PNG & ZIP ---
+const loadImg = u => new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; const t = setTimeout(() => r(null), 9000); i.onload = () => { clearTimeout(t); r(i); }; i.onerror = () => { clearTimeout(t); r(null); }; i.src = u; });
+const saveBlob = (b, n) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+async function drawFallback(x, s, cx, cy, r){
+  const bg = systemConfig.iconBgStudent || '#2563eb', none = bg === 'none' || bg === 'transparent';
+  x.fillStyle = none ? '#e2e8f0' : bg; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  x.fillStyle = systemConfig.iconColorStudent || (none ? '#1e293b' : '#ffffff'); x.textAlign = 'center'; x.textBaseline = 'middle';
+  const ic = systemConfig.studentIcon || 'fa-graduation-cap';
+  if (/^fa-/.test(ic)){
+    try { await document.fonts.load('900 20px "Font Awesome 6 Free"'); } catch(e){}
+    const el = document.createElement('i'); el.className = 'fa-solid ' + ic; el.style.cssText = 'position:absolute;left:-999px'; document.body.appendChild(el);
+    const g = (getComputedStyle(el, '::before').content || '').replace(/["']/g, ''); el.remove();
+    if (g && g !== 'none'){ x.font = '900 110px "Font Awesome 6 Free"'; x.fillText(g, cx, cy); x.textBaseline = 'alphabetic'; return; }
+  } else if (/^https?:/.test(ic)){ const im = await loadImg(photoSrc(ic, 300)); if (im){ x.drawImage(im, cx - r * .6, cy - r * .6, r * 1.2, r * 1.2); x.textBaseline = 'alphabetic'; return; } }
+  x.font = '800 90px sans-serif'; x.fillText((s.fullName || '?').trim().charAt(0).toUpperCase(), cx, cy); x.textBaseline = 'alphabetic';
+}
+async function drawKartu(s){
+  const W = 600, H = 940, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  try { await document.fonts.load('800 30px "Plus Jakarta Sans"'); } catch(e){}
+  const F = (w, z) => `${w} ${z}px "Plus Jakarta Sans",Arial,sans-serif`;
+  const ell = (t, mw) => { t = String(t); while (x.measureText(t).width > mw && t.length > 3) t = t.slice(0, -2); return t; };
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  const g = x.createLinearGradient(0, 0, W, 150); g.addColorStop(0, '#1e3a8a'); g.addColorStop(1, '#2563eb'); x.fillStyle = g; x.fillRect(0, 0, W, 150);
+  x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = F(800, 34); x.fillText(ell(`${systemConfig.titleP1 || ''} ${systemConfig.titleP2 || ''}`.trim(), 540), W / 2, 70);
+  x.fillStyle = '#fcd34d'; x.font = F(600, 20); x.fillText('KARTU ABSENSI DIGITAL', W / 2, 108);
+  let y = 230;
+  if (siswaCardShowPhoto){
+    const cx = W / 2, cy = 300, r = 105; x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
+    const im = s.photoUrl ? await loadImg(photoSrc(s.photoUrl, 500)) : null;
+    if (im){ const k = Math.max(2 * r / im.width, 2 * r / im.height); x.drawImage(im, cx - im.width * k / 2, cy - im.height * k / 2, im.width * k, im.height * k); } else await drawFallback(x, s, cx, cy, r);
+    x.restore(); x.lineWidth = 8; x.strokeStyle = '#f59e0b'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); y = cy + r + 60;
+  }
+  x.fillStyle = '#0f172a'; x.font = F(800, 34); x.fillText(ell(s.fullName || '-', 520), W / 2, y);
+  const qr = generateQRDataUrl(s.nis, 8, 1); if (qr){ const q = await loadImg(qr); if (q) x.drawImage(q, 150, y + 30, 300, 300); }
+  let my = y + 400; x.font = F(700, 26); x.fillStyle = '#334155';
+  if (siswaCardShowClass){ x.fillText(`Kelas ${s.className || '-'}`, W / 2, my); my += 44; }
+  x.fillStyle = '#64748b'; x.font = F(600, 24); x.fillText(`NIS ${s.nis}`, W / 2, my);
+  x.strokeStyle = '#f59e0b'; x.lineWidth = 6; x.strokeRect(3, 3, W - 6, H - 6); return c;
+}
+window.downloadKartuPNG = async function(nis){
+  const s = [...studentsState, ...archivedStudents].find(z => z.nis === nis); if (!s) return;
+  showLoading('Membuat kartu...'); try { const c = await drawKartu(s); const b = await new Promise(r => c.toBlob(r, 'image/png')); hideLoading(); saveBlob(b, `Kartu_${s.nis}_${safeName(s.fullName)}.png`); } catch(e){ hideLoading(); showToast('Gagal: ' + e.message, 'error'); }
+};
+window.downloadKartuZip = async function(){
+  const list = (siswaSelectMode && siswaSelected.size) ? [...studentsState, ...archivedStudents].filter(z => siswaSelected.has(z.nis)) : getFilteredSiswa();
+  if (!list.length){ showToast('Tidak ada siswa.', 'warning'); return; } if (typeof JSZip === 'undefined'){ showToast('Library ZIP belum termuat.', 'error'); return; }
+  const zip = new JSZip(); let n = 0;
+  try {
+    for (const s of list){ showLoading('Membuat kartu PNG...', `${++n} / ${list.length}`); const c = await drawKartu(s); const b = await new Promise(r => c.toBlob(r, 'image/png')); zip.folder(safeName(s.className || 'Tanpa Kelas')).file(`${s.nis}_${safeName(s.fullName)}.png`, b); }
+    showLoading('Menyusun ZIP...'); const z = await zip.generateAsync({ type: 'blob' }); saveBlob(z, `Kartu_Siswa_${new Date().toISOString().slice(0, 10)}.zip`); hideLoading(); showToast(`${list.length} kartu diunduh.`, 'success'); logAudit('Unduh kartu ZIP', `${list.length} kartu`);
+  } catch(e){ hideLoading(); showToast('Gagal: ' + e.message, 'error'); }
+};
+
+// --- Pilih massal, hapus, arsip ---
+function askPassword(){
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'modal-overlay fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4';
+    o.innerHTML = `<div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-3"><h4 class="font-extrabold text-slate-900 text-sm"><i class="fa-solid fa-lock text-red-500 mr-1"></i> Konfirmasi Password</h4><p class="text-[11px] text-slate-500">Masukkan password akun Anda untuk melanjutkan.</p><input type="password" class="setting-input w-full" autocomplete="current-password"><div class="flex gap-2"><button data-x class="flex-1 py-2.5 bg-slate-100 rounded-xl text-xs font-bold">Batal</button><button data-ok class="flex-1 py-2.5 bg-red-600 text-white rounded-xl text-xs font-bold">Konfirmasi</button></div></div>`;
+    const inp = o.querySelector('input'), done = v => { o.remove(); res(v); };
+    o.querySelector('[data-x]').onclick = () => done(null); o.querySelector('[data-ok]').onclick = () => done(inp.value || null); inp.onkeydown = e => { if (e.key === 'Enter') done(inp.value || null); };
+    document.body.appendChild(o); inp.focus();
+  });
+}
+function updateSelBar(){
+  const b = document.getElementById('sel-bar'); if (!b) return; b.classList.toggle('hidden', !siswaSelectMode);
+  document.getElementById('sel-count').textContent = siswaSelected.size; document.getElementById('btn-sel-mode')?.classList.toggle('on', siswaSelectMode);
+}
+window.toggleSel = nis => { siswaSelected.has(nis) ? siswaSelected.delete(nis) : siswaSelected.add(nis); updateSelBar(); renderSiswaSection(); };
+window.toggleSelectMode = () => { siswaSelectMode = !siswaSelectMode; if (!siswaSelectMode) siswaSelected.clear(); updateSelBar(); renderSiswaSection(); };
+window.selectAllFiltered = () => { getFilteredSiswa().forEach(z => siswaSelected.add(z.nis)); updateSelBar(); renderSiswaSection(); };
+window.toggleKelasKartu = () => { siswaCardShowClass = !siswaCardShowClass; const b = document.getElementById('btn-siswa-class-toggle'); b.classList.toggle('on', siswaCardShowClass); b.innerHTML = `<i class="fa-solid ${siswaCardShowClass ? 'fa-door-open' : 'fa-door-closed'}"></i>`; renderSiswaSection(); };
+window.toggleArsipView = () => { siswaShowArchived = !siswaShowArchived; siswaSelected.clear(); siswaPage = 1; document.getElementById('btn-arc-view').classList.toggle('on', siswaShowArchived); updateSelBar(); renderSiswaSection(); };
+async function setArsip(list, on){
+  const { doc, writeBatch, deleteField } = await import(FSURL);
+  for (let i = 0; i < list.length; i += 400){ const b = writeBatch(fb.db); list.slice(i, i + 400).forEach(n => b.update(doc(fb.db, 'students', n), { status: on ? 'arsip' : deleteField() })); await b.commit(); }
+  logAudit(on ? 'Arsipkan siswa' : 'Pulihkan siswa', `${list.length} siswa`);
+}
+window.arsipkanSiswa = async function(nis){
+  const s = [...studentsState, ...archivedStudents].find(z => z.nis === nis); if (!s) return; const on = s.status !== 'arsip';
+  const ok = await showConfirm({ title: on ? 'Arsipkan Siswa' : 'Pulihkan Siswa', message: on ? `Arsipkan "${s.fullName}"? Data absensinya tetap tersimpan, tetapi tidak tampil di rekap dan input absensi sampai dipulihkan. Portal orang tua tetap bisa dicari.` : `Pulihkan "${s.fullName}" ke daftar siswa aktif?`, icon: 'fa-box-archive', iconColor: 'blue', confirmText: 'Ya', confirmColor: 'blue' });
+  if (!ok) return; try { await setArsip([nis], on); showToast(on ? 'Diarsipkan.' : 'Dipulihkan.', 'success'); } catch(e){ showToast('Gagal: ' + e.message, 'error'); }
+};
+window.bulkArsip = async function(){
+  const ids = [...siswaSelected]; if (!ids.length) return; const on = !siswaShowArchived;
+  const ok = await showConfirm({ title: on ? 'Arsipkan Siswa Terpilih' : 'Pulihkan Siswa Terpilih', message: `${on ? 'Arsipkan' : 'Pulihkan'} ${ids.length} siswa?`, icon: 'fa-box-archive', iconColor: 'blue', confirmText: 'Ya', confirmColor: 'blue' });
+  if (!ok) return; try { showLoading('Memproses...', `${ids.length} siswa`); await setArsip(ids, on); siswaSelected.clear(); hideLoading(); showToast('Selesai.', 'success'); updateSelBar(); } catch(e){ hideLoading(); showToast('Gagal: ' + e.message, 'error'); }
+};
+window.bulkHapus = async function(){
+  const ids = [...siswaSelected]; if (!ids.length) return;
+  const ok = await showConfirm({ title: 'Hapus Siswa Terpilih', message: `Hapus permanen ${ids.length} siswa? Data absensi mereka menjadi tidak aktif. Tindakan ini tidak dapat dibatalkan.`, icon: 'fa-user-minus', iconColor: 'red', confirmText: 'Lanjut', confirmColor: 'red' });
+  if (!ok) return; const pw = await askPassword(); if (!pw) return;
+  try { await window._reAuth(pw); } catch(e){ showToast('Password salah.', 'error'); return; }
+  try { showLoading('Menghapus siswa...', `${ids.length} data`); await batchDelete('students', ids); siswaSelected.clear(); hideLoading(); showToast(`${ids.length} siswa dihapus.`, 'success'); updateSelBar(); } catch(e){ hideLoading(); showToast('Gagal: ' + e.message, 'error'); }
+};
+(function(){
+  const pb = document.getElementById('btn-siswa-photo-toggle'), cont = document.getElementById('siswa-view-container'); if (!pb || !cont) return;
+  const mk = (id, ic, t, fn) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'seg-b'; b.title = t; b.innerHTML = `<i class="fa-solid ${ic}"></i>`; b.onclick = fn; return b; };
+  const par = pb.parentElement, w1 = document.createElement('div'); w1.className = 'seg'; par.insertBefore(w1, pb);
+  const cb = mk('btn-siswa-class-toggle', 'fa-door-open', 'Tampilkan / sembunyikan kelas di kartu', () => toggleKelasKartu()); cb.classList.add('on'); pb.className = 'seg-b on'; w1.append(cb, pb);
+  const w2 = document.createElement('div'); w2.className = 'seg'; par.insertBefore(w2, w1);
+  w2.append(mk('btn-sel-mode', 'fa-square-check', 'Pilih beberapa siswa', () => toggleSelectMode()), mk('btn-arc-view', 'fa-box-archive', 'Lihat siswa terarsip', () => toggleArsipView()), mk('btn-zip', 'fa-file-zipper', 'Unduh kartu PNG (ZIP per kelas)', () => downloadKartuZip()));
+  const bar = document.createElement('div'); bar.id = 'sel-bar'; bar.className = 'hidden mb-3 bg-blue-50 border border-blue-200 rounded-xl p-2.5 flex flex-wrap items-center gap-2 text-xs';
+  bar.innerHTML = `<span class="font-bold text-blue-800"><b id="sel-count">0</b> dipilih</span><button class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 font-bold text-blue-700" onclick="selectAllFiltered()">Pilih semua (sesuai filter)</button><div class="seg seg-sm ml-auto"><button class="seg-b amber" onclick="bulkArsip()" title="Arsipkan / pulihkan"><i class="fa-solid fa-box-archive"></i></button><button class="seg-b" onclick="downloadKartuZip()" title="Unduh PNG terpilih"><i class="fa-solid fa-file-zipper"></i></button><button class="seg-b red" onclick="bulkHapus()" title="Hapus terpilih"><i class="fa-solid fa-trash"></i></button></div><button class="px-2.5 py-1.5 rounded-lg font-bold text-slate-600" onclick="toggleSelectMode()">Batal</button>`;
+  cont.parentElement.insertBefore(bar, cont);
+  const qe = document.getElementById('quota-reads'); if (qe) { try { qe.textContent = (+localStorage.getItem('reads_' + new Date().toISOString().slice(0, 10)) || 0).toLocaleString('id-ID'); } catch(e){} }
+})();
+
 </script>
 </body>
 </html>
